@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crack Width Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <img src="{{ url_for('static', filename='pccoe.jpeg') }}" alt="PCCOE" />
+        </div>
+        <div class="sidebar-header">
+            <span class="sidebar-title">Analysis History</span>
+            <span class="sidebar-count" id="historyCount">0</span>
+        </div>
+        <div class="sidebar-list" id="historyList">
+            <div class="sidebar-empty" id="sidebarEmpty">
+                No analyses yet.<br>Upload an image to begin.
+            </div>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar-title">
+                <span class="topbar-icon">🔍</span>
+                <div>
+                    <div class="topbar-name">Crack Width Analyzer</div>
+                    <div class="topbar-sub">Structural crack detection &amp; measurement</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content area — changes layout via JS class -->
+        <div class="content-area" id="contentArea">
+
+            <!-- Upload panel (centered by default, left when image loaded) -->
+            <div class="upload-panel" id="uploadPanel">
+
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('imageInput').click()">
+                    <input type="file" id="imageInput" accept="image/*" style="display:none">
+                    <div class="upload-icon">📁</div>
+                    <strong>Click to upload or drag &amp; drop</strong>
+                    <span>JPG, PNG, JPEG supported</span>
+                </div>
+
+                <div class="preview-box" id="previewBox" style="display:none">
+                    <img id="previewImage" alt="preview" />
+                    <div class="preview-badge">Preview</div>
+                    <button class="preview-clear" id="clearPreview" title="Remove image">✕</button>
+                </div>
+
+                <button id="analyzeBtn">⚡ Analyze Crack</button>
+
+            </div>
+
+            <!-- Results panel (hidden by default, shown right when results arrive) -->
+            <div class="results-panel" id="resultsPanel" style="display:none">
+                <div id="resultBox"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Environments
+.env
+backend/.env
+venv/
+env/
+ENV/
+
+# Python Cache (Compiled Python files)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Uploaded Files (Don't push user-uploaded images to GitHub)
+backend/uploads/
+uploads/
+
+# OS generated files
+.DS_Store
+Thumbs.db

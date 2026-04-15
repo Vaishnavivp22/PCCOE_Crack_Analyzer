@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crack Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8faff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background glow blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .blob-1 {
+            width: 600px; height: 600px;
+            background: #93c5fd;
+            top: -150px; left: -100px;
+        }
+        .blob-2 {
+            width: 500px; height: 500px;
+            background: #c4b5fd;
+            bottom: -100px; right: -50px;
+        }
+        .blob-3 {
+            width: 300px; height: 300px;
+            background: #7dd3fc;
+            top: 40%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Grid overlay */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99,102,241,0.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,102,241,0.10) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 24px;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            margin-bottom: 32px;
+        }
+        .badge-dot {
+            width: 7px; height: 7px;
+            background: #3b82f6;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        h1 {
+            font-size: clamp(56px, 9vw, 96px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -3px;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #2563eb, #6366f1, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #64748b;
+            font-weight: 400;
+            margin-bottom: 48px;
+            line-height: 1.6;
+        }
+
+        .cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: -0.2px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.6);
+        }
+        .btn-arrow {
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+        .btn-primary:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            margin-top: 72px;
+            position: relative;
+            z-index: 1;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -1px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+        .stat-divider {
+            width: 1px;
+            background: #e2e8f0;
+            align-self: stretch;
+        }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="hero">
+        <div class="badge">
+            <div class="badge-dot"></div>
+            AI-Powered Structural Analysis
+        </div>
+
+        <h1>Welcome to<br><span>Crack Analyzer</span></h1>
+
+        <p class="subtitle">
+            Detect and measure concrete crack widths instantly.<br>
+            Powered by computer vision and Roboflow AI.
+        </p>
+
+        <div class="cta-row">
+            <a href="/app" class="btn-primary">
+                Get Started <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat">
+            <div class="stat-value">0.1mm</div>
+            <div class="stat-label">Precision</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <div class="stat-value">IS 456</div>
+            <div class="stat-label">Standard</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Severity Levels</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <div class="stat-value">PCCOE</div>
+            <div class="stat-label">Civil Dept.</div>
+        </div>
+    </div>
+</body>
+</html>
