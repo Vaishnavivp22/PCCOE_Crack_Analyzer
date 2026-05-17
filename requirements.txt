@@ -1,7 +1,0 @@
-flask
-inference-sdk
-numpy
-opencv-python-headless
-scikit-image
-python-dotenv
-gunicorn

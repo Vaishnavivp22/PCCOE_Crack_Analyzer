@@ -1,26 +1,19 @@
 import os
-import base64
 from dotenv import load_dotenv
-import requests
+from inference_sdk import InferenceHTTPClient
 
 load_dotenv()
 
-API_KEY = os.getenv("API_KEY")
-API_URL = os.getenv("API_URL")
+client = InferenceHTTPClient(
+    api_url="https://serverless.roboflow.com",
+    api_key=os.getenv("API_KEY")
+)
 
-def run_inference(image_path):
-    with open(image_path, "rb") as f:
-        image_b64 = base64.b64encode(f.read()).decode("utf-8")
-
-    response = requests.post(API_URL, json={
-        "api_key": API_KEY,
-        "inputs": {
-            "image": {
-                "type": "base64",
-                "value": image_b64
-            }
-        }
-    })
-
-    response.raise_for_status()
-    return response.json()["outputs"]
+def run_inference(file_path):
+    result = client.run_workflow(
+        workspace_name="crackanalyzer",
+        workflow_id="detect-count-and-visualize",
+        images={"image": file_path},
+        use_cache=True
+    )
+    return result

@@ -13,7 +13,12 @@ def extract_points(result):
     if len(predictions) == 0:
         return None
 
-    points = predictions[0]["points"]
+    # Filter by confidence threshold
+    confident = [p for p in predictions if p["confidence"] >= 0.60]
+    if len(confident) == 0:
+        return None
+
+    points = confident[0]["points"]
     polygon = [(int(p["x"]), int(p["y"])) for p in points]
     return polygon
 
